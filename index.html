@@ -33,6 +33,37 @@ body { margin: 0; background: linear-gradient(180deg, #EAF5FD 0, var(--color-bg)
 .updated { text-align: center; color: var(--color-fg-muted); font-size: .8rem; margin-top: 10px; }
 </style>
 <style id="vx-hide-stats">.vx #usage,.vx .stat-card,.vx [data-stat],.vx .tab[data-scroll="usage"]{display:none!important}</style>
+<style id="vx-qsearch-css">
+.vx .vx-qbtn{font:inherit;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1.5px solid var(--sky-500);background:var(--sky-50);color:var(--sky-800);border-radius:10px;padding:7px 14px;cursor:pointer;position:sticky;left:0;z-index:2;box-shadow:0 0 0 4px #fff;flex:none;transition:background .15s}
+.vx .vx-qbtn:hover,.vx .vx-qbtn:focus-visible{background:var(--sky-600);color:#fff;outline:none}
+.vx .vx-qbtn kbd{font:inherit;font-size:.72rem;font-weight:600;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.7}
+@media (max-width:760px){.vx .vx-qbtn kbd{display:none}}
+.vx dialog.vx-qdlg{border:0;padding:0;border-radius:18px;width:min(680px,94vw);max-height:80vh;margin:8vh auto auto;box-shadow:0 24px 60px -20px rgba(13,75,120,.55);overflow:hidden;color:var(--color-fg,#17324d)}
+.vx dialog.vx-qdlg::backdrop{background:rgba(13,40,70,.45)}
+.vx .vx-qhd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #E3EEF7;background:var(--sky-50)}
+.vx .vx-qhd input{flex:1;font:inherit;font-size:1.05rem;border:1.5px solid var(--sky-300);border-radius:10px;padding:9px 12px;background:#fff;min-width:0}
+.vx .vx-qhd input:focus{outline:2px solid var(--sky-300);outline-offset:1px;border-color:var(--sky-500)}
+.vx .vx-qx{font:inherit;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;color:#5b7186;padding:4px 8px;border-radius:8px}
+.vx .vx-qx:hover{background:#E3EEF7}
+.vx .vx-qbody{overflow:auto;max-height:calc(80vh - 66px);padding:8px 10px 12px}
+.vx .vx-qtip{font-size:.85rem;color:#5b7186;margin:6px 6px 8px}
+.vx .vx-qsug{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 6px}
+.vx .vx-qsug button{font:inherit;font-size:.88rem;border:1px solid #C4E3F7;background:#fff;color:var(--sky-800);border-radius:999px;padding:4px 12px;cursor:pointer}
+.vx .vx-qsug button:hover{background:var(--sky-100)}
+.vx .vx-qlist{list-style:none;margin:0;padding:0}
+.vx .vx-qlist li{margin:0}
+.vx .vx-qlist button{font:inherit;width:100%;text-align:left;display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:inherit}
+.vx .vx-qlist button[aria-selected="true"],.vx .vx-qlist button:hover{background:var(--sky-100)}
+.vx .vx-qlist .qt{flex:1;min-width:0}
+.vx .vx-qlist .qt b{display:block;font-weight:600;font-size:.97rem;line-height:1.4}
+.vx .vx-qlist .qt small{display:block;font-size:.8rem;color:#5b7186;line-height:1.3}
+.vx .vx-qlist .qk{flex:none;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#EEF4F9;color:#40607d}
+.vx .vx-qlist mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 1px}
+.vx .vx-qnone{padding:18px 10px;color:#5b7186;font-size:.92rem;text-align:center}
+.vx .vx-qhit{animation:vxqhit 2.2s ease-out 1;border-radius:10px}
+@keyframes vxqhit{0%,35%{box-shadow:0 0 0 4px #F5B700,0 0 0 9px rgba(245,183,0,.25)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
+@media print{.vx .vx-qbtn,.vx dialog.vx-qdlg{display:none!important}}
+</style>
 </head>
 <body>
 <script>
@@ -1056,6 +1087,7 @@ window.dash = (() => {
     </div>
   </div>
   <nav class="tabs nb-off" role="tablist" aria-label="หน้าในแดชบอร์ด">
+    <button type="button" class="vx-qbtn" aria-haspopup="dialog" aria-label="ค้นหาหัวข้อในแดชบอร์ด"><span aria-hidden="true">🔍</span>ค้นหาหัวข้อ<kbd aria-hidden="true">/</kbd></button>
     <button class="tab" role="tab" data-tab="home" aria-selected="true"><span class="ti">🏠</span>หน้าแรก</button>
     <button class="tab" role="tab" data-tab="calc" aria-selected="false"><span class="ti">🧮</span>คำนวณนัดวัคซีน</button>
     <button class="tab" role="tab" data-tab="forms" aria-selected="false"><span class="ti">📋</span>แบบฟอร์มและเช็กลิสต์วัคซีน</button>
@@ -1077,6 +1109,10 @@ window.dash = (() => {
     <button class="tab" role="tab" data-tab="guides" aria-selected="false"><span class="ti">📘</span>คู่มือและแนวทาง</button>
     <button class="tab" role="tab" data-tab="refs" aria-selected="false"><span class="ti">🔬</span>งานวิจัยและอ้างอิง</button>
   </nav>
+  <dialog class="vx-qdlg" aria-label="ค้นหาหัวข้อในแดชบอร์ด">
+    <div class="vx-qhd"><span aria-hidden="true">🔍</span><input type="search" class="vx-qin" placeholder="พิมพ์หัวข้อ เช่น PCV คำนวณนัด แบบคัดกรอง คู่มือ AEFI" aria-label="คำค้นหา" autocomplete="off" enterkeyhint="search"><button type="button" class="vx-qx" aria-label="ปิด">✕</button></div>
+    <div class="vx-qbody"><div class="vx-qout" role="listbox" aria-label="ผลการค้นหา"></div></div>
+  </dialog>
     <div class="nf" id="newsfeed" aria-label="อัปเดตใหม่และข่าวประชาสัมพันธ์">
       <div class="nf-h"><h2>🆕 อัปเดตใหม่ · One Page · ข่าวประชาสัมพันธ์</h2><div class="nf-nav"><button type="button" class="nf-p" aria-label="ก่อนหน้า">‹</button><button type="button" class="nf-n" aria-label="ถัดไป">›</button></div></div>
       <div class="nf-tr"></div>
@@ -3743,6 +3779,154 @@ if (typeof module !== 'undefined') module.exports = VCALC;
   // หน้า calc: ย้ายเครื่องคำนวณขึ้นก่อนตาราง และเปลี่ยนหัวข้อ
   const fix = () => { const sec = document.getElementById('calc'), cm = sec && sec.querySelector('.cat-media'), ref = sec && sec.querySelector('.cl-ref'); if (cm && ref && cm.nextElementSibling !== ref) { ref.before(cm); const h = cm.querySelector('.cm-hd'); if (h) h.hidden = true; const ch = cm.querySelector('.cm-chips'); if (ch) ch.hidden = true; } };
   setTimeout(fix, 0); setTimeout(fix, 800);
+})();
+</script>
+<script id="vx-qsearch-js">
+(() => {
+  const root = document.querySelector('.vx'); if (!root) return;
+  const btn = root.querySelector('.vx-qbtn'), dlg = root.querySelector('dialog.vx-qdlg');
+  if (!btn || !dlg) return;
+  const inp = dlg.querySelector('.vx-qin'), out = dlg.querySelector('.vx-qout');
+  const norm = (t) => (t || '').toLowerCase().normalize('NFC').replace(/[\s​ ]+/g, '');
+  const clean = (t) => (t || '').replace(/[​]/g, '').replace(/\s+/g, ' ').trim();
+  const noEmoji = (t) => clean(t).replace(/^[^฀-๿A-Za-z0-9(]+/, '').trim();
+  // คำพ้องที่ผู้ใช้มักค้น
+  const SYN = { 'หัด': ['mmr', 'ไข้ออกผื่น'], 'mmr': ['หัด'], 'ไข้หวัดใหญ่': ['flu', 'influenza'], 'flu': ['ไข้หวัดใหญ่'], 'นัด': ['คำนวณ', 'ตารางนัด'], 'คำนวณ': ['นัด'],
+    'ปอดอักเสบ': ['pcv', 'นิวโมค็อกคัส'], 'pcv': ['นิวโมค็อกคัส', 'pneumosil'], 'นิวโมค็อกคัส': ['pcv'], 'hpv': ['มะเร็งปากมดลูก', 'เอชพีวี'], 'เอชพีวี': ['hpv'],
+    'aefi': ['อาการไม่พึงประสงค์', 'อาการภายหลัง', 'อาการหลังฉีด'], 'อาการหลังฉีด': ['aefi', 'อาการภายหลัง'], 'ตู้เย็น': ['coldchain', 'ลูกโซ่ความเย็น'], 'ลูกโซ่ความเย็น': ['coldchain', 'ตู้เย็น'],
+    'coldchain': ['ลูกโซ่ความเย็น', 'ตู้เย็น'], 'โปลิโอ': ['opv', 'ipv', 'afp', 'polio'], 'ล่าช้า': ['เก็บตก', 'มาช้า'], 'เก็บตก': ['ล่าช้า', 'ตกหล่น'], 'ตกหล่น': ['เก็บตก', 'ติดตาม'],
+    'คู่มือ': ['แนวทาง'], 'แนวทาง': ['คู่มือ'], 'ฟอร์ม': ['แบบฟอร์ม', 'แบบรายงาน'], 'เช็กลิสต์': ['checklist', 'เช็คลิสต์'], 'เช็คลิสต์': ['เช็กลิสต์'], 'ตั้งครรภ์': ['หญิงตั้งครรภ์', 'dt', 'tdap'],
+    'พิษสุนัขบ้า': ['rabies', 'สุนัข'], 'นักเรียน': ['วัยเรียน'], 'โรต้า': ['rota'], 'rota': ['โรต้า'], 'บาดทะยัก': ['dt', 'dtp'], 'ไอกรน': ['dtp', 'tdap'], 'ข่าว': ['onepage', 'ประชาสัมพันธ์'] };
+  // คำค้นเสริมของแต่ละหน้า
+  const KW = { home: 'หน้าแรก one page onepage ประชาสัมพันธ์ แชมป์', calc: 'คำนวณ นัด วันนัด ตารางนัด มาล่าช้า เก็บตก ระยะห่างขั้นต่ำ catch-up',
+    forms: 'แบบฟอร์ม แบบคัดกรอง เช็กลิสต์ checklist คำแนะนำผู้ปกครอง การ์ด a4 a5 pdf', tools: 'เครื่องมือ ดาวน์โหลด qr line ไลน์',
+    overview: 'ภาพรวม สรุป เรื่องเด่น', epi: 'วัคซีนเด็ก epi ความครอบคลุม bcg hb opv ipv dtp mmr pcv โรต้า rota', school: 'นักเรียน วัยเรียน hpv dt mr ป.1 ป.5 ป.6',
+    mch: 'หญิงตั้งครรภ์ dt tdap ไข้หวัดใหญ่ กลุ่มเสี่ยง พิษสุนัขบ้า', coverage: 'mmr2 ไข้หวัดใหญ่ ความครอบคลุม รายอำเภอ', followup: 'ติดตาม ตกหล่น ต่ำกว่าเกณฑ์ เร่งเครื่อง',
+    news: 'ข่าว ปฏิทิน กิจกรรม one page', situation: 'สถานการณ์โรค ระบาด แผนที่ อัตราป่วย หัด ไอกรน คอตีบ ไข้หวัดใหญ่', surv: 'ไข้ออกผื่น afp หัด โปลิโอ เฝ้าระวัง รายงานผู้ป่วย',
+    knowledge: 'ความรู้ โรค วัคซีน', media: 'ตารางวัคซีน สื่อ อินโฟกราฟิก โปสเตอร์ คลิป วิดีโอ การ์ด', guides: 'คู่มือ แนวทาง หนังสือ pdf แบบรายงาน aefi', refs: 'อ้างอิง งานวิจัย apa' };
+  const tabBtn = (pid) => root.querySelector('.tabs .tab[data-tab="' + pid + '"]:not([data-scroll])');
+  const tabName = (pid) => { const b = tabBtn(pid); return b ? noEmoji(b.textContent).replace(/กำลังประมวลผล$/, '') : ''; };
+  const isOff = (el) => !!el.closest('#usage, .stat-card, [data-stat], dialog, .vx-qdlg, #newsfeed');
+  const hiddenInPage = (el, page) => { const h = el.closest('[hidden]'); return !!h && h !== page && page.contains(h); };
+  // แหล่งข้อมูลที่จัดทำดัชนี: [ตัวเลือก, ป้าย, วิธีไป, ข้อความชื่อ, ข้อความเสริม]
+  const SRC = [
+    ['h2, h3', 'หัวข้อ', 'scroll', (e) => e.textContent],
+    ['#guides .b > .t', 'คู่มือ', 'scroll', (e) => e.textContent, (e) => { const d = e.parentElement.querySelector('.d'); return d ? d.textContent : ''; }],
+    ['#guides a.fm', 'แบบฟอร์ม', 'scroll', (e) => { const b = e.querySelector('b'); return b ? b.textContent : e.textContent; }, (e) => { const m = e.querySelector('small'); return m ? m.textContent : ''; }],
+    ['#knowledge .kbc', 'คลังความรู้', 'click', (e) => { const n = e.querySelector('.nm'); return n ? n.textContent : e.textContent; }, (e) => { const g = e.querySelector('.gp'); return g ? g.textContent : ''; }],
+    ['#tools .tl-t', 'เครื่องมือ', 'click', (e) => { const b = e.querySelector('b'); return b ? b.textContent : e.textContent; }, (e) => { const m = e.querySelector('small'); return m ? m.textContent : ''; }],
+    ['#media .igcat', 'หมวดอินโฟกราฟิก', 'click', (e) => e.textContent.replace(/\s*\d+\s*$/, '')],
+    ['#media button.th', 'อินโฟกราฟิก', 'click', (e) => e.dataset.cap || (e.querySelector('img') || {}).alt || ''],
+    ['#forms .fm-chip', 'แบบฟอร์ม', 'click', (e) => e.textContent.replace(/\s*\d+\s*$/, '')],
+    ['.cm-chips button', 'สื่อ', 'click', (e) => e.textContent],
+    ['#home .opk', 'One Page', 'click', (e) => { const b = e.querySelector('b'); return b ? b.textContent : e.textContent; }, (e) => { const m = e.querySelector('small'); return m ? m.textContent : ''; }],
+  ];
+  const RANK = { 'หน้า': 0, 'หัวข้อ': 1, 'เครื่องมือ': 1, 'คลังความรู้': 1, 'คู่มือ': 1.3, 'แบบฟอร์ม': 1.3, 'One Page': 1.6, 'หมวดอินโฟกราฟิก': 1.8, 'สื่อ': 2, 'อินโฟกราฟิก': 2.2, 'ข่าว': 3 };
+  let IDX = [];
+  const build = () => {
+    const items = [], seen = new Set();
+    root.querySelectorAll('.tabs .tab').forEach((t) => {
+      if (getComputedStyle(t).display === 'none') return;
+      const pid = t.dataset.tab, sc = t.dataset.scroll || '';
+      const title = noEmoji(t.textContent).replace(/กำลังประมวลผล$/, '');
+      items.push({ kind: 'หน้า', title, where: 'เมนูหลัก', kw: sc ? '' : (KW[pid] || ''), pid, tab: t, act: 'tab', rank: 0 });
+    });
+    root.querySelectorAll('section.page').forEach((page) => {
+      const pid = page.id, where = tabName(pid);
+      SRC.forEach(([sel, kind, act, tf, kf], si) => {
+        page.querySelectorAll(sel).forEach((el) => {
+          if (!page.contains(el) || isOff(el) || hiddenInPage(el, page)) return;
+          if (sel.startsWith('#') && !sel.startsWith('#' + pid + ' ')) return;
+          const title = noEmoji(tf(el)); if (!title || title === '—' || title.length < 2) return;
+          const k2 = (si === 0 && pid === 'news' && el.tagName !== 'H2') ? 'ข่าว' : kind;
+          const key = (si === 0 ? 'h' : k2) + '|' + norm(title);
+          if (seen.has(key)) return; seen.add(key);
+          items.push({ kind: k2, title, where, kw: kf ? clean(kf(el)) : '', pid, el, sel, act, rank: RANK[k2] == null ? 2 : RANK[k2] });
+        });
+      });
+    });
+    IDX = items.map((it) => Object.assign(it, { n: norm(it.title), k: norm(it.kw + ' ' + it.where) }));
+  };
+  const expand = (tok) => [tok].concat(SYN[tok] || []).map(norm);
+  const search = (q) => {
+    const toks = clean(q).toLowerCase().split(' ').filter(Boolean); if (!toks.length) return [];
+    const res = [];
+    IDX.forEach((it) => {
+      let sc = 0;
+      for (const tk of toks) {
+        const alts = expand(tk); let best = 0;
+        alts.forEach((a, i) => { if (!a) return; const w = i === 0 ? 1 : 0.7;
+          if (it.n.startsWith(a)) best = Math.max(best, 6 * w); else if (it.n.includes(a)) best = Math.max(best, 4 * w); else if (it.k.includes(a)) best = Math.max(best, 1.5 * w); });
+        if (!best) return; sc += best;
+      }
+      res.push([sc - it.rank * 0.9, it]);
+    });
+    return res.sort((a, b) => b[0] - a[0]).slice(0, 40).map((x) => x[1]);
+  };
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hl = (t, q) => { let h = esc(t); clean(q).split(' ').filter((x) => x.length > 0).forEach((tk) => {
+      const re = new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); h = h.replace(re, '<mark>$1</mark>'); }); return h; };
+  const SUG = ['คำนวณนัด', 'PCV', 'แบบคัดกรอง', 'เช็กลิสต์', 'คู่มือ', 'อินโฟกราฟิก', 'AEFI', 'HPV', 'ไข้หวัดใหญ่', 'MMR2', 'สถานการณ์โรค', 'JHCIS'];
+  let cur = [], sel = 0;
+  const render = () => {
+    const q = inp.value; out.replaceChildren();
+    if (!clean(q)) {
+      const tip = document.createElement('p'); tip.className = 'vx-qtip'; tip.textContent = 'คำค้นยอดนิยม แตะเพื่อค้นหา'; out.append(tip);
+      const w = document.createElement('div'); w.className = 'vx-qsug';
+      SUG.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => { inp.value = s; render(); inp.focus(); }; w.append(b); });
+      out.append(w); cur = []; return;
+    }
+    cur = search(q); sel = 0;
+    if (!cur.length) { const p = document.createElement('p'); p.className = 'vx-qnone'; p.textContent = 'ไม่พบหัวข้อที่ตรงกับ "' + clean(q) + '" ลองใช้คำสั้นลง หรือคำอื่น เช่น PCV นัด คู่มือ'; out.append(p); return; }
+    const ul = document.createElement('ul'); ul.className = 'vx-qlist';
+    cur.forEach((it, i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === sel));
+      b.innerHTML = '<span class="qt"><b>' + hl(it.title, q) + '</b><small>' + esc(it.kind === 'หน้า' ? 'เปิดหน้านี้จากเมนูหลัก' : 'อยู่ในหน้า ' + it.where) + '</small></span><span class="qk">' + esc(it.kind) + '</span>';
+      b.onclick = () => go(it); b.onmousemove = () => setSel(i);
+      li.append(b); ul.append(li);
+    });
+    out.append(ul);
+  };
+  const setSel = (i) => { const bs = out.querySelectorAll('.vx-qlist button'); if (!bs.length) return; sel = (i + bs.length) % bs.length;
+    bs.forEach((b, j) => b.setAttribute('aria-selected', String(j === sel))); bs[sel].scrollIntoView({ block: 'nearest' }); };
+  const flash = (el) => { el.classList.remove('vx-qhit'); void el.offsetWidth; el.classList.add('vx-qhit'); setTimeout(() => el.classList.remove('vx-qhit'), 2400); };
+  const refind = (it) => { if (it.el && it.el.isConnected) return it.el;
+    const page = document.getElementById(it.pid); if (!page) return null;
+    const src = SRC.find((x) => x[0] === it.sel); if (!src) return null;
+    return [...page.querySelectorAll(it.sel)].find((e) => norm(noEmoji(src[3](e))) === it.n) || null; };
+  const go = (it) => {
+    if (window.VX && VX.track) try { VX.track('search:' + it.title.slice(0, 60), 'view'); } catch (e) {}
+    dlg.close();
+    if (it.act === 'tab') { it.tab.click(); return; }
+    const page = document.getElementById(it.pid), tb = tabBtn(it.pid);
+    if (page && page.hidden && tb) tb.click();
+    setTimeout(() => {
+      let el = refind(it);
+      if (!el || !el.offsetParent) { const h = page && page.querySelector('h2'); if (h) { h.scrollIntoView({ behavior: 'smooth', block: 'start' }); flash(h); } return; }
+      for (let d = el.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
+      if (it.act === 'click') { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(el); setTimeout(() => el.click(), 350); }
+      else { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); const box = el.closest('.b, a.fm, .card, .panel') || el; flash(box); }
+    }, 160);
+  };
+  const open = () => { build(); inp.value = ''; render(); if (!dlg.open) dlg.showModal(); setTimeout(() => inp.focus(), 30); };
+  btn.addEventListener('click', open);
+  dlg.querySelector('.vx-qx').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setSel(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(sel - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (cur[sel]) go(cur[sel]); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
+      if (document.querySelector('dialog[open]:not(.vx-qdlg)')) return;
+      e.preventDefault(); open();
+    }
+  });
+  window.VXQ = { open, search: (q) => { build(); return search(q).map((x) => x.kind + ' · ' + x.title + ' · ' + x.where); } };
 })();
 </script>
 </body>

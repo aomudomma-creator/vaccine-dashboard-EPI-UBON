@@ -2854,7 +2854,7 @@ dash.draw('gallery', (el) => {
 });
 
 // One Page
-VX.REPORT_DATE = '2026-11-03';
+Object.defineProperty(VX, 'REPORT_DATE', { configurable: true, get: () => (VX.FY === '69' ? '2026-11-03' : '2026-12-11') });
 const thLong = (d) => d.getDate() + ' ' + TH_MF[d.getMonth()] + ' ' + (d.getFullYear() + 543);
 dash.draw('op-month', (el) => { const d = today(); el.textContent = d.getDate() + ' เดือน ' + TH_MF[d.getMonth()] + ' พ.ศ. ' + (d.getFullYear() + 543); });
 dash.draw('op-dataday', (el) => { el.textContent = thLong(pd(VX.REPORT_DATE)); });

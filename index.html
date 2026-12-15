@@ -787,6 +787,8 @@ window.dash = (() => {
 .vx .hero[hidden] { display: none !important; }
 .vx .ig-grid.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
 .vx .ig-grid.three { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.vx .ig-grid.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.vx .cat-media.cm-fold { margin-top: var(--cds-gap-lg, 18px); background: #F8FBFE; } .vx .cat-media.cm-fold .cm-chips { margin-bottom: 0; } .vx .cat-media.cm-fold .cm-body:has(.cm-p:not([hidden])) { margin-top: 12px; }
 .vx .igc { position: relative; overflow: hidden; text-align: center; font: inherit; color: inherit; border: 1px solid #D6E8F5; border-radius: 20px; padding: 16px 14px 14px; background: linear-gradient(170deg, #fff 60%, var(--hb, #EAF4FB)); box-shadow: 0 6px 18px -12px rgba(21,94,158,.45); display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .vx button.igc { cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .vx button.igc:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(21,94,158,.55); }
@@ -1674,7 +1676,7 @@ window.dash = (() => {
     <div class="ig-grid two" data-draw="ant-cards"></div>
     </div>
     <div class="sec-h"><h2>📈 ผลงานการให้วัคซีนรายเดือน</h2><p class="note">จำนวนโดสที่ให้บริการ (Workload) ต.ค. 2568 – ก.ย. 2569</p></div>
-    <div class="ig-grid three" data-draw="wl-cards"></div>
+    <div class="ig-grid four" data-draw="wl-cards"></div>
   </section>
 
   <section id="school" class="page" hidden>
@@ -1709,7 +1711,7 @@ window.dash = (() => {
     <div class="sec-h"><h2>🤧 ไข้หวัดใหญ่ ผลงานแยกกลุ่มเป้าหมาย</h2><p class="note">จำนวนผู้รับวัคซีน ปี 2569 (ในช่วงรณรงค์ ก่อน และหลังช่วงรณรงค์)</p></div>
     <div class="card" data-draw="flu-wl"></div>
     <div class="sec-h"><h2>🐕 วัคซีนป้องกันโรคพิษสุนัขบ้าหลังสัมผัสโรค</h2><p class="note">ความครบชุดของการฉีดวัคซีนในผู้สัมผัสโรค ปีงบประมาณ 2569</p></div>
-    <div class="ig-grid three" data-draw="rab-cards"></div>
+    <div class="ig-grid four" data-draw="rab-cards"></div>
     <div class="card ig-detail" data-draw="rab-detail"></div>
   </section>
 
@@ -3409,13 +3411,14 @@ VX.buildCatMedia = () => {
   Object.entries(VX.OP_CAT).forEach(([sec, keys]) => {
     const host = document.getElementById(sec); if (!host || host.querySelector('.cat-media')) return;
     const ks = keys.filter((k) => opk[k] && document.querySelector('.vx .op-v[data-v="' + k + '"]')); if (!ks.length) return;
-    const card = mk('div', 'card cat-media'); const hd = mk('div', 'cm-hd');
+    const HUB = sec === 'tools' || sec === 'calc';
+    const card = mk('div', 'card cat-media' + (HUB ? '' : ' cm-fold')); const hd = mk('div', 'cm-hd');
     hd.append(mk('h2', '', '📂 สื่อ อินโฟกราฟิก และข่าวในหมวดนี้'), mk('p', 'note', 'รวมสื่อจากหน้าแรกที่เกี่ยวข้องกับเมนูนี้ กดหัวข้อเพื่อดู แตะภาพเพื่อขยาย ดาวน์โหลด PDF หรือเล่นคลิปได้ทันที'));
     const chips = mk('div', 'cm-chips'), body = mk('div', 'cm-body');
     const panels = ks.map((k, i) => {
       const src = document.querySelector('.vx .op-v[data-v="' + k + '"]');
       const t = opk[k].querySelector('b, strong, .t') || opk[k]; const title = (t.textContent || '').replace('ใหม่', '').trim();
-      const p = mk('div', 'cm-p'); p.hidden = i > 0;
+      const p = mk('div', 'cm-p'); p.hidden = HUB ? i > 0 : true;
       if (k === 'summary') {
         const a = mk('button', 'cm-open', '📊 เปิดสรุปผลงานภาพรวม (One Page A4) ในหน้าแรก →'); a.type = 'button'; a.onclick = () => VX.openOp('summary'); p.append(a);
       } else {
@@ -3425,12 +3428,13 @@ VX.buildCatMedia = () => {
         const go = mk('button', 'cm-open', '↗ ดูหัวข้อนี้ในหน้าแรก'); go.type = 'button'; go.onclick = () => VX.openOp(k);
         p.append(c, go);
       }
-      const ch = mk('button', i ? '' : 'on', (opk[k].querySelector('span.i') ? opk[k].querySelector('span.i').textContent.trim() + ' ' : '') + title); ch.type = 'button';
-      ch.onclick = () => { chips.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === ch)); panels.forEach((x) => { x.hidden = x !== p; }); if (VX.track) VX.track('cat:' + sec + ':' + k, 'view'); };
+      const ch = mk('button', (HUB && !i) ? 'on' : '', (opk[k].querySelector('span.i') ? opk[k].querySelector('span.i').textContent.trim() + ' ' : '') + title); ch.type = 'button';
+      ch.onclick = () => { const close = !HUB && ch.classList.contains('on'); chips.querySelectorAll('button').forEach((b) => b.classList.toggle('on', !close && b === ch)); panels.forEach((x) => { x.hidden = close || x !== p; }); if (VX.track) VX.track('cat:' + sec + ':' + k, 'view'); };
       chips.append(ch); body.append(p); return p;
     });
     card.append(hd, chips, body);
-    const first = host.querySelector(':scope > .sec-h'); if (first) first.after(card); else host.prepend(card);
+    if (HUB) { const first = host.querySelector(':scope > .sec-h'); if (first) first.after(card); else host.prepend(card); }
+    else { hd.querySelector('p').textContent = 'สื่อจากหน้าแรกที่เกี่ยวข้องกับเมนูนี้ กดหัวข้อเพื่อเปิดดู กดซ้ำเพื่อปิด'; host.append(card); }
   });
 };
 try { VX.buildCatMedia(); } catch (e) { console.error(e); }
